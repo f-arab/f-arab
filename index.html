@@ -127,6 +127,7 @@
   .card ul{margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:15.5px}
   .card li{margin:4px 0}
 
+  #research .cards{align-items:start}
   .pcard{padding:0; overflow:hidden; display:flex; flex-direction:column}
   .pcard figure{margin:0; background:#ffffff; border-bottom:1px solid var(--border); aspect-ratio:16/7; display:flex; align-items:center; justify-content:center; overflow:hidden}
   .pcard figure.dark{background:#16131f}
@@ -264,21 +265,25 @@
     <h2>Research Experience</h2>
     <div class="cards">
       <article class="card pcard">
-        <figure><img src="images/research-directed-netflow.jpg" alt="Lateral and medial brain surfaces colored by net directed flow, with blue and red regions marking where information flow starts and ends" loading="lazy"></figure>
-        <div class="pbody">
-          <h3>Directed connectivity from fMRI</h3>
-          <p>Diffusion MRI shows which regions are connected but not in which direction signals travel. I combine the structural connectome with lagged fMRI in a network diffusion model to estimate whole-brain directed connectivity.</p>
-          <p>The map shows the average net flow of each region across 300 HCP participants.</p>
-          <div class="plinks">Poster, OHBM 2026 · Related papers: <a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">causal discovery from fMRI</a>, <a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">decoded neurofeedback</a></div>
-        </div>
-      </article>
-      <article class="card pcard">
         <figure><img src="images/research-mambaxbrain.jpg" alt="Connectivity features most important for fingerprinting, shown as a circular connectogram and on three brain views, colored by functional network" loading="lazy"></figure>
         <div class="pbody">
           <h3>MAMBAxBrain: deep learning for fMRI</h3>
           <p>MAMBAxBrain combines a state-space (Mamba) model of fMRI time series with functional connectivity, and uses one network for several tasks: identifying individuals, decoding cognitive tasks, predicting behavior and classifying schizophrenia.</p>
           <p>The figure shows the connections that matter most for identifying individuals.</p>
           <div class="plinks"><a href="https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.1464/139685/MAMBAxBrain-A-Multi-task-Neural-Framework-Linking" target="_blank" rel="noopener">Paper, Imaging Neuroscience (2026)</a> · <a href="https://github.com/YQ-XiaMLTech/MambaxBrain" target="_blank" rel="noopener">code</a> · Talk and poster, OHBM 2026</div>
+        </div>
+      </article>
+      <article class="card pcard">
+        <div class="pbody">
+          <h3>Whole-brain causal discovery &amp; directed connectivity</h3>
+          <p>Inferring directed (causal) brain interactions from fMRI, and applying effective connectivity to questions such as how the brain changes during decoded neurofeedback.</p>
+          <div class="plinks">Papers: <a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">causal discovery from fMRI</a>, <a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">decoded neurofeedback</a></div>
+        </div>
+      </article>
+      <article class="card pcard">
+        <div class="pbody">
+          <h3>Brain structure &amp; function modeling</h3>
+          <p>Network diffusion models and structure-to-function relationships, applied to brain dynamics in health and neurodegeneration, including tau progression in Alzheimer’s disease.</p>
         </div>
       </article>
     </div>
