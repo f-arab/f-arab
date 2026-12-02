@@ -127,6 +127,15 @@
   .card ul{margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:15.5px}
   .card li{margin:4px 0}
 
+  .pcard{padding:0; overflow:hidden; display:flex; flex-direction:column}
+  .pcard figure{margin:0; background:#ffffff; border-bottom:1px solid var(--border); aspect-ratio:16/7; display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .pcard figure.dark{background:#16131f}
+  .pcard figure img{width:100%; height:100%; object-fit:contain; display:block}
+  .pcard .pbody{padding:16px 20px 18px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .pcard .pbody h3{margin:0}
+  .pcard .pbody p{color:var(--muted); font-size:15px; margin:0}
+  .pcard .plinks{margin-top:auto; padding-top:4px; font-size:13.5px; color:var(--muted)}
+  .earlier{margin-top:16px; color:var(--muted); font-size:15px}
   .interests{display:flex; flex-wrap:wrap; gap:9px}
   .chip{
     background:var(--surface); border:1px solid var(--border); border-radius:999px;
@@ -254,33 +263,35 @@
   <section id="research">
     <h2>Research Experience</h2>
     <div class="cards">
-      <div class="card">
-        <h3>Computational imaging &amp; signal processing <span class="note">(earlier doctoral work)</span></h3>
-        <ul>
-          <li>Fourier phase retrieval and inverse problems</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Whole-brain causal discovery &amp; directed connectivity <span class="note">(doctoral foundation, ongoing)</span></h3>
-        <ul>
-          <li>Inferring directed (causal) brain interactions from fMRI</li>
-          <li>Effective connectivity and its applications (e.g., decoded neurofeedback)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Brain structure &amp; function modeling</h3>
-        <ul>
-          <li>Network diffusion and structure-to-function relationships</li>
-          <li>Brain dynamics in health and neurodegeneration (e.g., tau progression in Alzheimer's)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Deep learning for neuroimaging</h3>
-        <ul>
-          <li>State-space and sequence models (Mamba) for fMRI time series</li>
-        </ul>
-      </div>
+      <article class="card pcard">
+        <figure class="dark"><img src="images/research-tau-spread.jpg" alt="Three medial views of the left hemisphere showing modeled tau spreading over time from the entorhinal cortex across the temporal lobe" loading="lazy"></figure>
+        <div class="pbody">
+          <h3>Tau spread on the human connectome</h3>
+          <p>I model how tau pathology spreads along the brain’s structural connections in Alzheimer’s disease, using network diffusion models that also include regional gene expression.</p>
+          <p>The images show the model at three time points: tau starts in the entorhinal cortex and moves through the temporal lobe and beyond.</p>
+          <div class="plinks">Oral talk, UCSF Imaging Research Symposium (Nov 2026)</div>
+        </div>
+      </article>
+      <article class="card pcard">
+        <figure><img src="images/research-directed-netflow.jpg" alt="Lateral and medial brain surfaces colored by net directed flow, with blue and red regions marking where information flow starts and ends" loading="lazy"></figure>
+        <div class="pbody">
+          <h3>Directed connectivity from fMRI</h3>
+          <p>Diffusion MRI shows which regions are connected but not in which direction signals travel. I combine the structural connectome with lagged fMRI in a network diffusion model to estimate whole-brain directed connectivity.</p>
+          <p>The map shows the average net flow of each region across 300 HCP participants.</p>
+          <div class="plinks">Poster, OHBM 2026 · Related papers: <a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">causal discovery from fMRI</a>, <a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">decoded neurofeedback</a></div>
+        </div>
+      </article>
+      <article class="card pcard">
+        <figure><img src="images/research-mambaxbrain.jpg" alt="Connectivity features most important for fingerprinting, shown as a circular connectogram and on three brain views, colored by functional network" loading="lazy"></figure>
+        <div class="pbody">
+          <h3>MAMBAxBrain: deep learning for fMRI</h3>
+          <p>MAMBAxBrain combines a state-space (Mamba) model of fMRI time series with functional connectivity, and uses one network for several tasks: identifying individuals, decoding cognitive tasks, predicting behavior and classifying schizophrenia.</p>
+          <p>The figure shows the connections that matter most for identifying individuals.</p>
+          <div class="plinks"><a href="https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.1464/139685/MAMBAxBrain-A-Multi-task-Neural-Framework-Linking" target="_blank" rel="noopener">Paper, Imaging Neuroscience (2026)</a> · <a href="https://github.com/YQ-XiaMLTech/MambaxBrain" target="_blank" rel="noopener">code</a> · Talk and poster, OHBM 2026</div>
+        </div>
+      </article>
     </div>
+    <p class="earlier">Earlier doctoral work: computational imaging and signal processing, with a focus on Fourier phase retrieval and inverse problems (see Selected Publications).</p>
 
     <h2 style="margin-top:30px">Research Interests</h2>
     <div class="interests">
