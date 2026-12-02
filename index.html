@@ -127,7 +127,6 @@
   .card ul{margin:6px 0 0; padding-left:18px; color:var(--muted); font-size:15.5px}
   .card li{margin:4px 0}
 
-  #research .cards{align-items:start}
   .pcard{padding:0; overflow:hidden; display:flex; flex-direction:column}
   .pcard figure{margin:0; background:#ffffff; border-bottom:1px solid var(--border); aspect-ratio:16/7; display:flex; align-items:center; justify-content:center; overflow:hidden}
   .pcard figure.dark{background:#16131f}
@@ -274,16 +273,21 @@
         </div>
       </article>
       <article class="card pcard">
+        <figure><img src="images/research-calltif.jpg" alt="Network-level causal graph between seven functional networks, and cortical surface maps of average causal flow" loading="lazy"></figure>
         <div class="pbody">
-          <h3>Whole-brain causal discovery &amp; directed connectivity</h3>
-          <p>Inferring directed (causal) brain interactions from fMRI, and applying effective connectivity to questions such as how the brain changes during decoded neurofeedback.</p>
-          <div class="plinks">Papers: <a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">causal discovery from fMRI</a>, <a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">decoded neurofeedback</a></div>
+          <h3>Whole-brain causal discovery from fMRI</h3>
+          <p>We developed CaLLTiF, a causal discovery method that learns whole-brain directed connections from fMRI by combining lagged and contemporaneous effects, and applied it to resting-state data from the Human Connectome Project.</p>
+          <p>The figure shows the average network-level causal graph and the average causal flow of each cortical region.</p>
+          <div class="plinks"><a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">Paper, Network Neuroscience (2025)</a> · <a href="https://github.com/f-arab/2023Arab_CaLLTiF" target="_blank" rel="noopener">code</a></div>
         </div>
       </article>
       <article class="card pcard">
+        <figure><img src="images/research-decnef.jpg" alt="Two brain outlines with network nodes, showing causal connections that strengthened or weakened during neurofeedback" loading="lazy"></figure>
         <div class="pbody">
-          <h3>Brain structure &amp; function modeling</h3>
-          <p>Network diffusion models and structure-to-function relationships, applied to brain dynamics in health and neurodegeneration, including tau progression in Alzheimer’s disease.</p>
+          <h3>Causal connectivity during decoded neurofeedback</h3>
+          <p>Using CaLLTiF, we studied how the brain’s causal connections change during decoded neurofeedback, pooling fMRI data from five published neurofeedback studies.</p>
+          <p>The figure shows network-level connections that became stronger (left) or weaker (right) during neurofeedback compared with baseline.</p>
+          <div class="plinks"><a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">Paper, Network Neuroscience (2026)</a> · <a href="https://github.com/nozarilab/2026DecNef_Causal_Connectome" target="_blank" rel="noopener">code</a></div>
         </div>
       </article>
     </div>
