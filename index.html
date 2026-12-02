@@ -136,6 +136,20 @@
   .pcard .pbody p{color:var(--muted); font-size:15px; margin:0}
   .pcard .plinks{margin-top:auto; padding-top:4px; font-size:13.5px; color:var(--muted)}
   .earlier{margin-top:16px; color:var(--muted); font-size:15px}
+  .features{display:grid; gap:22px}
+  .feature{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); padding:0; overflow:hidden}
+  .feature figure{margin:0; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:18px; border-right:1px solid var(--border)}
+  .feature figure img{width:100%; height:auto; display:block}
+  .feature.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+  .feature.flip figure{order:2; border-right:none; border-left:1px solid var(--border)}
+  .feature .pbody{padding:22px 24px; display:flex; flex-direction:column; gap:10px; justify-content:center}
+  .feature .pbody h3{margin:0; font-size:18px}
+  .feature .pbody p{color:var(--muted); font-size:15.5px; margin:0}
+  .feature .plinks{font-size:14px; color:var(--muted)}
+  @media (max-width:760px){
+    .feature, .feature.flip{grid-template-columns:1fr}
+    .feature figure, .feature.flip figure{order:0; border-left:none; border-right:none; border-bottom:1px solid var(--border)}
+  }
   .interests{display:flex; flex-wrap:wrap; gap:9px}
   .chip{
     background:var(--surface); border:1px solid var(--border); border-radius:999px;
@@ -261,32 +275,32 @@
   </section>
 
   <section id="research">
-    <h2>Research Experience</h2>
-    <div class="cards">
-      <article class="card pcard">
-        <figure><img src="images/research-mambaxbrain.jpg" alt="Connectivity features most important for fingerprinting, shown as a circular connectogram and on three brain views, colored by functional network" loading="lazy"></figure>
+    <h2>Research</h2>
+    <div class="features">
+      <article class="card feature">
+        <figure><img src="images/research-mambaxbrain-tsne.jpg" alt="Confusion matrix of cognitive task decoding and a t-SNE map in which the learned representations form separate clusters for rest and seven HCP tasks" loading="lazy"></figure>
         <div class="pbody">
-          <h3>MAMBAxBrain: deep learning for fMRI</h3>
-          <p>MAMBAxBrain combines a state-space (Mamba) model of fMRI time series with functional connectivity, and uses one network for several tasks: identifying individuals, decoding cognitive tasks, predicting behavior and classifying schizophrenia.</p>
-          <p>The figure shows the connections that matter most for identifying individuals.</p>
-          <div class="plinks"><a href="https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.1464/139685/MAMBAxBrain-A-Multi-task-Neural-Framework-Linking" target="_blank" rel="noopener">Paper, Imaging Neuroscience (2026)</a> · <a href="https://github.com/YQ-XiaMLTech/MambaxBrain" target="_blank" rel="noopener">code</a> · Talk and poster, OHBM 2026</div>
+          <h3>MAMBAxBrain: one model for many brain decoding tasks</h3>
+          <p>MAMBAxBrain combines a state-space (Mamba) model of fMRI time series with functional connectivity, and uses the same learned representation to identify individuals, decode cognitive tasks, predict behavior and classify schizophrenia.</p>
+          <p>Its learned representations separate rest and seven HCP tasks into distinct clusters, and almost every time window is decoded correctly.</p>
+          <div class="plinks"><a href="https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.1464/139685/MAMBAxBrain-A-Multi-task-Neural-Framework-Linking" target="_blank" rel="noopener">Paper, Imaging Neuroscience (2026)</a> · <a href="https://github.com/YQ-XiaMLTech/MambaxBrain" target="_blank" rel="noopener">code</a></div>
         </div>
       </article>
-      <article class="card pcard">
-        <figure><img src="images/research-calltif.jpg" alt="Network-level causal graph between seven functional networks, and cortical surface maps of average causal flow" loading="lazy"></figure>
+      <article class="card feature flip">
+        <figure><img src="images/research-calltif-graphs.jpg" alt="Two connectivity matrices over cortical and subcortical networks: the average causal graph across 200 subjects and the edges shared by every subject" loading="lazy"></figure>
         <div class="pbody">
-          <h3>Whole-brain causal discovery from fMRI</h3>
-          <p>We developed CaLLTiF, a causal discovery method that learns whole-brain directed connections from fMRI by combining lagged and contemporaneous effects, and applied it to resting-state data from the Human Connectome Project.</p>
-          <p>The figure shows the average network-level causal graph and the average causal flow of each cortical region.</p>
+          <h3>CaLLTiF: whole-brain causal discovery from fMRI</h3>
+          <p>We developed CaLLTiF, a causal discovery method that estimates whole-brain directed connectivity from fMRI using both lagged and contemporaneous effects.</p>
+          <p>Applied to 200 Human Connectome Project participants, the causal graphs it learns are highly consistent across people. Left: the average graph. Right: the connections found in every single subject.</p>
           <div class="plinks"><a href="https://direct.mit.edu/netn/article/9/1/392/127393/Whole-brain-causal-discovery-using-fMRI" target="_blank" rel="noopener">Paper, Network Neuroscience (2025)</a> · <a href="https://github.com/f-arab/2023Arab_CaLLTiF" target="_blank" rel="noopener">code</a></div>
         </div>
       </article>
-      <article class="card pcard">
-        <figure><img src="images/research-decnef.jpg" alt="Two brain outlines with network nodes, showing causal connections that strengthened or weakened during neurofeedback" loading="lazy"></figure>
+      <article class="card feature">
+        <figure><img src="images/research-decnef-hub.jpg" alt="Network-level causal graph on a brain outline with the control network highlighted, and a zoomed view of connections between cingulate, precuneus and parietal regions" loading="lazy"></figure>
         <div class="pbody">
-          <h3>Causal connectivity during decoded neurofeedback</h3>
-          <p>Using CaLLTiF, we studied how the brain’s causal connections change during decoded neurofeedback, pooling fMRI data from five published neurofeedback studies.</p>
-          <p>The figure shows network-level connections that became stronger (left) or weaker (right) during neurofeedback compared with baseline.</p>
+          <h3>A control hub for decoded neurofeedback</h3>
+          <p>Pooling five published decoded neurofeedback studies, we used CaLLTiF to ask how causal brain connectivity changes when people learn to regulate their own brain activity.</p>
+          <p>A hub in the control network stood out: people modulated connections between the posterior cingulate, precuneus and lateral parietal cortex, and this predicted how well neurofeedback worked from trial to trial.</p>
           <div class="plinks"><a href="https://direct.mit.edu/netn/article/doi/10.1162/NETN.a.626/139786/Whole-brain-causal-connectivity-during-decoded" target="_blank" rel="noopener">Paper, Network Neuroscience (2026)</a> · <a href="https://github.com/nozarilab/2026DecNef_Causal_Connectome" target="_blank" rel="noopener">code</a></div>
         </div>
       </article>
